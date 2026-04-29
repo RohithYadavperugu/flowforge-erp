@@ -1,0 +1,135 @@
+{
+  "departments": [
+    {
+      "id": 1,
+      "name": "CRM",
+      "description": "Customer Relationship Management",
+      "head": 2,
+      "sheetsId": "1a2B3c4D5e6F7g8H9i0J",
+      "sheetName": "CRM",
+      "columns": [
+        "Customer Name",
+        "Contact Email",
+        "Phone",
+        "Company",
+        "Order Value",
+        "Status",
+        "Assigned To"
+      ],
+      "responsibilities": [
+        "Customer database management",
+        "Sales pipeline tracking",
+        "Quote generation",
+        "Order processing"
+      ],
+      "employees": [2, 10],
+      "tasks": 8,
+      "completionRate": 92.5
+    },
+    {
+      "id": 2,
+      "name": "Production",
+      "description": "Manufacturing & Production Planning",
+      "head": 5,
+      "sheetsId": "2a3B4c5D6e7F8g9H0i1J",
+      "sheetName": "Production",
+      "columns": [
+        "Order ID",
+        "Product",
+        "Quantity",
+        "Start Date",
+        "End Date",
+        "Status",
+        "Line Assignment",
+        "Quality Check"
+      ],
+      "responsibilities": [
+        "Production scheduling",
+        "Quality control",
+        "Material planning",
+        "Capacity planning"
+      ],
+      "employees": [3, 5, 11],
+      "tasks": 12,
+      "completionRate": 88.3
+    },
+    {
+      "id": 3,
+      "name": "Store",
+      "description": "Inventory & Warehouse Management",
+      "head": 4,
+      "sheetsId": "3a4B5c6D7e8F9g0H1i2J",
+      "sheetName": "Store",
+      "columns": [
+        "Item Code",
+        "Item Name",
+        "Quantity",
+        "Location",
+        "Reorder Level",
+        "Supplier",
+        "Status"
+      ],
+      "responsibilities": [
+        "Inventory management",
+        "Stock keeping",
+        "Procurement",
+        "Dispatch & logistics"
+      ],
+      "employees": [4, 12],
+      "tasks": 10,
+      "completionRate": 85.7
+    },
+    {
+      "id": 4,
+      "name": "Commercial",
+      "description": "Commercial & Finance Operations",
+      "head": 8,
+      "sheetsId": "4a5B6c7D8e9F0g1H2i3J",
+      "sheetName": "Commercial",
+      "columns": [
+        "Invoice Number",
+        "Customer",
+        "Amount",
+        "Date",
+        "Payment Status",
+        "Terms",
+        "Verified By"
+      ],
+      "responsibilities": [
+        "Invoice generation",
+        "Payment tracking",
+        "Contract management",
+        "Pricing approval"
+      ],
+      "employees": [6, 8, 13],
+      "tasks": 7,
+      "completionRate": 90.2
+    },
+    {
+      "id": 5,
+      "name": "After Sales Service",
+      "description": "Customer Support & Service",
+      "head": 7,
+      "sheetsId": "5a6B7c8D9e0F1g2H3i4J",
+      "sheetName": "After!Sales",
+      "columns": [
+        "Ticket ID",
+        "Customer",
+        "Issue",
+        "Severity",
+        "Status",
+        "Assigned Technician",
+        "Resolution Date"
+      ],
+      "responsibilities": [
+        "Customer support",
+        "Complaint resolution",
+        "Maintenance scheduling",
+        "Product training"
+      ],
+      "employees": [7, 14],
+      "tasks": 6,
+      "completionRate": 91.5
+    }
+  ]
+}
