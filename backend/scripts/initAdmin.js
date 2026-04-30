@@ -17,7 +17,10 @@ dotenv.config();
 
 const initAdmin = async () => {
   try {
-    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/workflow_management');
+    await mongoose.connect(process.env.MONGO_URI, {
+  dbName: "workflow"
+});
+
     console.log('📦 Connected to MongoDB for fresh initialization...');
 
     // 1. Clear ALL existing data
