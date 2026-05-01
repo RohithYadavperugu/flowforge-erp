@@ -1,5 +1,6 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/userModel');
+const googleSheetService = require('../services/googleSheetService');
 
 // Generate Token
 const signToken = (id) => {
@@ -106,6 +107,16 @@ exports.signup = async (req, res, next) => {
       department: req.body.department,
       phone: req.body.phone
     });
+
+    // Google Sheet Logging via Webhook (Non-blocking)
+    googleSheetService.appendRow({
+      name: newUser.name,
+      email: newUser.email,
+      role: newUser.role,
+      action: 'User Signup',
+      status: 'Success',
+      date: new Date().toISOString()
+    }).catch(err => console.error('Google Sheet Logging Error:', err.message));
 
     createSendToken(newUser, 201, res);
   } catch (err) {

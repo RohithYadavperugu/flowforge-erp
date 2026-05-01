@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const sheetsService = require('../services/sheetsService');
 const deadlineService = require('../services/deadlineService');
+const googleSheetService = require('../services/googleSheetService');
 
 // ─────────────────────────────────────────────────────────────────────────
 // POST /api/sheets/sync — Manual trigger: Sync from Google Sheets → MongoDB
@@ -9,6 +10,17 @@ const deadlineService = require('../services/deadlineService');
 router.post('/sync', async (req, res) => {
   try {
     const result = await sheetsService.syncAllFromSheets();
+
+    // Log the sync event to Google Sheets via Webhook (Non-blocking)
+    googleSheetService.appendRow({
+      name: req.user?.name || 'Admin',
+      email: req.user?.email || 'admin@flowforge.com',
+      role: req.user?.role || 'admin',
+      action: 'Manual Sheet Sync',
+      status: 'Success',
+      date: new Date().toISOString()
+    }).catch(err => console.error('Sync Logging Error:', err.message));
+
     res.json({
       success: true,
       message: result.status === 'simulated'

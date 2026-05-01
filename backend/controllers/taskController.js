@@ -1,6 +1,7 @@
 const Task = require('../models/taskModel');
 const User = require('../models/userModel');
 const sheetsService = require('../services/sheetsService');
+const googleSheetService = require('../services/googleSheetService');
 
 // ─────────────────────────────────────────────────────────────────────────
 // GET /api/tasks — Get all tasks with role-based filtering
@@ -112,6 +113,16 @@ exports.createTask = async (req, res) => {
     const populatedTask = await Task.findById(newTask._id)
       .populate('assignedTo', 'name email')
       .populate('createdBy', 'name email');
+
+    // Audit Logging to Google Sheet via Webhook (Non-blocking)
+    googleSheetService.appendRow({
+      name: req.user.name,
+      email: req.user.email,
+      role: req.user.role,
+      action: `Task Created: ${populatedTask.title}`,
+      status: 'Success',
+      date: new Date().toISOString()
+    }).catch(err => console.error('Google Sheet Logging Error:', err.message));
 
     // OUTBOUND SYNC: Append this task as a new row in Google Sheets (async, non-blocking)
     const sheetsResult = await sheetsService.appendRow(populatedTask).catch(err => {

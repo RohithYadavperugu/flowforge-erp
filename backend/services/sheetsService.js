@@ -75,7 +75,7 @@ class SheetsService {
       simulated: !this._credentialsConfigured,
       lastSync: _lastSyncTime,
       lastSyncResult: _lastSyncResult,
-      spreadsheetId: process.env.GOOGLE_SHEET_ID || 'NOT_SET',
+      spreadsheetId: 'HIDDEN (Admin Only Access)',
       sheets: Object.keys(SHEET_SCHEMAS),
     };
   }
@@ -251,7 +251,7 @@ class SheetsService {
               deadline: deadlineIdx !== -1 && row[deadlineIdx] ? new Date(row[deadlineIdx]) : new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
               status: statusIdx !== -1 ? (row[statusIdx] || 'pending') : 'pending',
               priority: priorityIdx !== -1 ? (row[priorityIdx] || 'medium') : 'medium',
-              sheetLink: `https://docs.google.com/spreadsheets/d/${process.env.GOOGLE_SHEET_ID}`,
+              sheetLink: 'REDACTED',
             };
 
             // Upsert by title + department (sheets don't have ObjectIds)
